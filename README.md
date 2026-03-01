@@ -79,6 +79,9 @@ npm run -w @pg-analyst/cli dev -- serve --port 4010
 npm run -w @pg-analyst/web dev
 ```
 
+When using OpenAI with both CLI model and Web UI, keep the API key active in only one area at a time (CLI session or Web UI environment), not both simultaneously.
+For Web UI usage, first confirm the API server is running and the API key is set correctly, then run queries.
+
 ## What `init` Does
 
 `init` builds internal metadata used for schema-aware retrieval:
@@ -132,6 +135,8 @@ If CLI says API key env var is missing:
 $env:OPENAI_API_KEY="your_key_here"
 npm run -w @pg-analyst/cli dev -- ask "Count orders in the last 30 days"
 ```
+
+If you are also running the Web UI, avoid setting/using the key in multiple places at once. Confirm which side you are using first (CLI or Web UI), then run.
 
 ### 3) `unacceptable schema name "pg_..."`
 
